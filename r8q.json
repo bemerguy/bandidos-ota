@@ -1,0 +1,15 @@
+[
+  {
+    "datetime": 1796501843,
+    "type": "UNOFFICIAL",
+    "version": "23.2",
+    "files": [
+      {
+        "filename": "BandidOS-23.2-20261205-r8q.zip",
+        "sha256": "dcedf59519569c1840fe333c3b6c292005fb5f0e833385f28d4146c97a58ec71",
+        "size": 1671914682,
+        "url": "https://github.com/bemerguy/bandidos-ota/releases/download/20261205/BandidOS-23.2-20261205-r8q.zip"
+      }
+    ]
+  }
+]
