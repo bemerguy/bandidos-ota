@@ -1,14 +1,14 @@
 [
   {
-    "datetime": 1797634408,
+    "datetime": 1797809603,
     "type": "UNOFFICIAL",
     "version": "24.0",
     "files": [
       {
-        "filename": "BandidOS-24.0-20261218-r3-r8q.zip",
-        "sha256": "e289f084f7780485450c6883a812e91cee4579ff2b1b96460200e0c25731e88b",
-        "size": 1721547175,
-        "url": "https://github.com/bemerguy/bandidos-ota/releases/download/20261218-r3/BandidOS-24.0-20261218-r3-r8q.zip"
+        "filename": "BandidOS-24.0-20261220-r8q.zip",
+        "sha256": "f11f24cdcc94306da7c2a646f8c1bdd382e706bbbd201358b24ba2c432cfb9a1",
+        "size": 1721475895,
+        "url": "https://github.com/bemerguy/bandidos-ota/releases/download/20261220/BandidOS-24.0-20261220-r8q.zip"
       }
     ]
   }
