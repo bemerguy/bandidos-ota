@@ -6,6 +6,8 @@
     "files": [
       {
         "filename": "BandidOS-24.0-20261221-r8q.zip",
+        "os_patch_level": "2026-12-01",
+        "os_sdk_level": 37,
         "sha256": "6f4f94fb2647e113d928e40003dff9a63e20df82d211b3de2a6148a73e8c261e",
         "size": 1780675952,
         "url": "https://github.com/bemerguy/bandidos-ota/releases/download/20261221/BandidOS-24.0-20261221-r8q.zip"
