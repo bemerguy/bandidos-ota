@@ -1,0 +1,256 @@
+# BandidOS changelog (r8q)
+
+Release notes of every published version, newest first. Only the versions with a download link are still available.
+
+## 20261224-r3
+
+Published 2026-12-24. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261224-r3)
+
+### Fixes
+- **Proximity sensor during calls.** Near and far were swapped, so the screen could go dark as soon as a call started and turn on at your ear. It now turns off at the ear and back on when you move the phone away.
+- **"The update check failed" in the updater.** This happened when a root-hiding module removed the `ro.lineage.*` properties. The updater no longer depends on them, and if a check does fail it now shows the reason.
+- **No more line near the camera cutout when opening apps.** It was the desktop mode handle. Desktop mode is now off on the phone's own screen only, and remains enabled for external displays.
+
+### New
+- **Automatic time zone from your location.** It works offline, without a SIM card, and is on by default. Location must be turned on. If it takes long to detect indoors, turn on Google Location Accuracy in the location settings.
+- BandidOS logo in the updater.
+
+Kernel updated to #85.
+
+**If your updater shows "The update check failed",** it can't download this version by itself. Download the zip below and install it from recovery once, over your current BandidOS. Later updates will work from the updater again.
+
+**Tested on device:** update over an existing install with data kept, simulated call with the real proximity sensor, time zone detection, and the updater with the properties removed. **Not tested:** a real call with a SIM card, desktop mode on an external display, clean install, and phones with the Zinitix touch panel.
+
+Thanks to the users who reported these issues.
+
+## 20261224-r2
+
+Published 2026-12-24.
+
+### Fixes
+- **KernelSU Next: Kernel Umount works again.** The option looked enabled, but the kernel never unmounted anything for apps. Module mounts are now removed for apps that should not see them.
+- **KernelSU Next: SELinux Hide no longer gives itself away.** Apps got a different error when probing root-related SELinux types in `/proc/self/attr/current`. Hidden types now answer exactly like types that don't exist.
+- **AdServices no longer crashes in the background.** Its system service was already off in BandidOS, but the app was still active.
+
+### Changes
+- AdServices, OnDevicePersonalization and FederatedCompute are disabled, so three fewer processes start on every boot.
+
+Kernel updated to #83. These root-hiding fixes don't guarantee that banking apps will work.
+
+**Tested on device:** dirty flash, unmounting for regular apps with the option on and off, SELinux probing from a regular app, root access, and Play Store. **Not tested:** clean install, real KernelSU modules and banking apps.
+
+Themes, fonts and wallpapers arrived in [20261224](#20261224).
+
+Thanks to the user who reported the KernelSU issues.
+
+## 20261224
+
+Published 2026-12-24.
+
+### New: Themes
+Find it in *Settings → Display → Appearance → Themes*, or in the app drawer.
+- **24 ready-made themes:** one tap changes wallpaper, colors, font, icons and animations.
+- **293 wallpapers:** 279 pictures (art, space, nature, abstract, AMOLED and more), 8 live 3D scenes and 6 video loops. Live wallpapers stop drawing when covered or when the screen is off.
+- **119 fonts** for the whole system, also in *Settings → Display → Font*. Apps that ship their own font don't change.
+- **Colors:** any system color, plus Material You style, saturation and brightness.
+- **123 icon and animation styles:** system icons, mobile signal, Wi-Fi, battery, fingerprint, charging and back gesture.
+- **App icon packs:** packs installed from the Play Store work on the home screen and in the app drawer. None is included.
+- **Reset to default** undoes everything.
+
+Only the items you select are loaded, so the rest just takes storage.
+
+### Changes
+- The "Performance" tile is now **Power save**, with On/Off.
+- The performance HUD follows the selected font.
+- Packages signed with the ROM's own platform key skip Play Protect verification, because it blocked the theme icons. Every other app is still checked.
+
+### Good to know
+- The interface restarts for a moment when the font changes. Right after applying a theme, the Home button may take a few seconds to respond.
+- **Tested on device:** dirty flash, three complete themes, reset, fonts, live wallpapers, charging animation and a third-party icon pack.
+- **Not tested:** clean install, fingerprint icons and animations with a finger, back gesture styles, and every theme and style one by one.
+
+Same kernel as 20261223-r2 (#82).
+
+### Credits
+The theme engine and most icon and animation styles come from [crDroid](https://github.com/crdroidandroid) and its contributors. Pictures come from NASA and Wikimedia Commons (CC0 / public domain), plus our own generated art.
+
+## 20261223-r2
+
+Published 2026-12-24.
+
+### Fixes
+- **"Set up nearby device" no longer loops:** Google Play Services was missing Android 17's new local network permission, so the screen kept restarting.
+- **OTA updates are now detected as system upgrades.** Package and code caches are rebuilt and default permissions are re-applied after each update. The first boot after an update can take a little longer.
+
+### New
+- **KernelSU Next manager included** (v3.4.2-412, spoofed package name). It is installed once, on first boot, as a regular app, so you can update or uninstall it. If you already have a manager signed by KernelSU Next, nothing is installed. No app gets root until you allow it.
+- **Google Photos sees an original Pixel XL** (on by default). Experimental: Google decides on its servers how backups are counted, so free storage is **not guaranteed** and may stop working at any time. Check your account storage before relying on it. To turn it off, run as root: `setprop persist.sys.pihooks.photos false`, then force-stop Photos.
+
+Same kernel as 20261223 (#82).
+
+**Tested on device:** dirty flash over 20261223, upgrade detection, permission restored by the update, nearby device discovery, KernelSU Next install command. **Not tested:** clean install and the Google Photos spoof.
+
+## 20261223
+
+Published 2026-12-23.
+
+### Display
+- **New refresh rates:** 48, 96 and 132 Hz panel modes (kernel #82). The Settings "Refresh rate" list offers *Automatic (60–120 Hz)* or a fixed rate; 132 Hz is marked experimental. 48 Hz and 132 Hz are only used when picked.
+- **Vice City colour mode:** a neon pink/cyan/sunset mDNIe table with 1.6× saturation. Dynamic stays the default. Standard and Natural were removed because this panel has no tables for them.
+- **Sunlight mode** now uses Samsung's own HBM_CE tables, with a 10 s sensor average and 12000/6000 lux hysteresis.
+- **Per-app display scenarios** (video, gallery, camera, browser, game), as on OneUI.
+- **Auto-brightness:**
+  - the brightness you set is never overwritten; auto only moves the real brightness ±25 % around it;
+  - the under-display light sensor no longer makes the screen pulse in the dark with a light theme (brightening needs +100 lux).
+- The Colors summary in Settings > Display now updates after a change.
+
+### Games and performance
+- **Per-app render resolution** (App info > Render resolution, 50–100 %) for any installed app, emulators included, through GameManager downscaling.
+- **Performance HUD:**
+  - shows FPS and refresh rate;
+  - redraws only on change, stops while the screen is off and allocates nothing per tick;
+  - smaller font, remembered across reboots;
+  - no longer keeps the screen at 120 Hz: a static screen drops to 60 Hz.
+- **Kernel #82:**
+  - low-latency touch event paths (fts5cu56a, synaptics_tcm, zt7650);
+  - IRQF_HIGHPRI touch IRQs;
+  - leaner qcom-geni I2C.
+
+### System
+- Three-finger swipe-down screenshot.
+- Auto reboot when locked, and Wi-Fi/Bluetooth auto-off timeouts (Trust).
+- Balanced and Power save performance profiles without boost floors, plus a Performance QS tile.
+- Play Integrity build spoofing.
+- Updater checks daily by default and counts kernel-only OTAs in the build date.
+- LiveDisplay HAL fixes: it reconnects after a HAL restart and reads Samsung's text mDNIe/outdoor state correctly.
+- Built with Clang 23.1.8.
+
+**Tested on device:** dirty flash over 20261222, no crashes. Checked refresh modes (48/60/96/120/132 measured), Vice City persistence across reboot, render resolution (Brave at 50 % → 540×1200, ×2.0), HUD at 60 Hz idle, and auto-brightness in the dark.
+
+## 20261221
+
+Published 2026-12-21.
+
+### What's New
+- Updated **bandido-lineageos kernel to #70** (`6a81fac9e7aa`):
+  - **IRQ-driven GPU thermal control (zero idle polling):** replaced virtual `gpuss-max-step` (100 ms polling even at idle) with direct hardware TSENS IRQ-driven `gpuss-0-step` (`&tsens0 15`) and `gpuss-1-step` (`&tsens1 8`). Every thermal zone on the device now has `polling_delay = 0`.
+  - **Smooth, gradual throttling for stable gaming FPS:** replaced the hard 400 MHz GPU cliff across `ddr-step`, `video-step`, `cwlan-step`, `q6-hvx-step`, `camera-step`, `cmpss-step`, and `npu-step` with gradual step-wise scaling (`0..8`, 2 °C hysteresis), raised `polling-delay-passive` to 100 ms, and set GPU Bin 0 `qcom,throttle-pwrlevel = <3>` (GMU LM active on 900/800/670/587 MHz only).
+  - **Cleanup & brownout protection:** removed 8 orphan 95 °C `cpu7_notify` trips on `cpu-1-0..7-step`, enabled `pm8150l-bcl-lvl0/1/2` VPH brownout protection, disabled unused `CONFIG_QTI_BCL_SOC_DRIVER`, and disabled the periodic 60 s `ts_print` debug timer.
+- Userspace identical to 20261220 (repacked & re-signed with private `releasekey`, AVB footers verified).
+- **Tested on device:** sustained CPU-only, 3D WebGL 2 GPU-only, and combined CPU+GPU stress tests — smooth throttling, zero crashes, zero spurious IRQs.
+
+## 20261220
+
+Published 2026-12-21.
+
+### What's New in BandidOS 24.0 (20261220)
+
+### Toolchain Upgrade
+- **Clang 23.1.8 Full LTO:** Entire ROM native userland and bundled kernel rebuilt with **ClangBuiltLinux 23.1.8** (`-O3`, Full LTO, `-mcpu=cortex-a77`).
+
+### Bundled Bandido Kernel (#68)
+- **KernelSU-Next UAPI 7 (PR #1786 Backport):** Backported UID policy snapshots and pollable change notifications (`v3.4.0-legacy (33341-7)`, `KERNEL_SU_UAPI_VERSION = 7`) plus 9 upstream legacy fixes (SELinux policy-load permission check, manager replacement rescan, fsnotify mark lifetime, symbol lookup dispatch, `logd` getattr rule, native module blacklist, rate-limited ioctl diagnostics). *Note: use a UAPI 7 KernelSU-Next Manager (`33767+`).*
+- **`/proc/cmdline` Fix for `libfs_avb`:** Root processes (`uid == 0`) see the real bootloader cmdline while non-root processes and apps continue to receive the sanitized cmdline (`verifiedbootstate=green`, `warranty_bit=0`, `ulcnt=0`).
+- **SuSFS:** `v2.4.0 (NON-GKI)`.
+
+### LineageOS 24.0 Base
+- **Android 17 (API 37)** — Security Patch `2026-12-01`.
+
+### Installation
+- Existing BandidOS users: update directly via *Settings -> System -> BandidOS updates* (OTA) or dirty flash in TWRP / LineageOS Recovery.
+- First-time install from OneUI or another ROM: flash via TWRP or LineageOS Recovery; the Smart Installer will guide you.
+
+## 20261218-r3
+
+Published 2026-12-18.
+
+### What's New in BandidOS 24.0 (20261218-r3)
+
+### Bundled Bandido Kernel (#66)
+- **Speculative Page Fault (`CONFIG_SPECULATIVE_PAGE_FAULT=y`):** Lockless per-VMA page fault resolution (RCU + `vm_sequence`, integrated with MGLRU, `MREMAP_DONTUNMAP`, and read-only `filemap_fault`). Verified **8.3x faster** sustained anonymous fault throughput under `mmap_sem` contention.
+- **`futex_waitv()` syscall (`449`):** Backported from Linux 7.x (64-bit & 32-bit compat) for native multi-futex waiting (`fsync` in Wine/Proton/Winlator and modern C++ runtimes).
+- **Restartable Sequences (`CONFIG_RSEQ=y`):** Lockless per-CPU operations for modern Android 16/17 userspace allocators and runtimes.
+- **ARM64 Assembly SHA-512 (`CONFIG_CRYPTO_SHA512_ARM64=y`):** Faster SHA-512 hashing replacing generic C implementation.
+- **F2FS Unfair RWSEM (`CONFIG_F2FS_UNFAIR_RWSEM=y`):** Reduced lock-convoy stalls on `/data` under concurrent read/fsync load.
+- **Power-Efficient Workqueues (`CONFIG_WQ_POWER_EFFICIENT_DEFAULT=y`):** Better battery efficiency by routing periodic background workqueues onto awake Little cores via EAS/WALT.
+- Built with **Clang 23.1.6 Full LTO**, **KernelSU-Next v3.4.0-legacy (33331)**, and **SuSFS v2.4.0**.
+
+### LineageOS 24.0 Base
+- **Security Patch:** `2026-12-01`
+- **Always-On Display Auto-Brightness:** Samsung SLPI/SensorHub AoD Brightness Sensors SubHAL (`sensors.r8q.so`) + proper ALPM mode (`65538`) + ProToS Sensors SubHAL (`sensors.protos.so`).
+
+### Installation
+- Existing BandidOS users: update directly via *Settings -> System -> BandidOS updates* (OTA) or dirty flash in TWRP / LineageOS Recovery.
+- First-time install from OneUI or another ROM: flash via TWRP or LineageOS Recovery; the Smart Installer will guide you.
+
+## 20261218-r2
+
+Published 2026-12-18.
+
+### What's New in BandidOS 24.0 (20261218-r2)
+
+### LineageOS 24.0 Upstream Sync
+- **Security Patch:** Updated to **2026-12-01**
+- **Always-On Display Auto-Brightness:** Added Samsung SLPI/SensorHub AoD Brightness Sensors SubHAL (`sensors.r8q.so`) with 4-step hardware AoD brightness levels (2 / 10 / 30 / 60 nits) and proper ALPM mode (`65538`)
+- **ProToS Sensors SubHAL:** Switched to `sensors.protos.so` for improved proximity handling and disabled proximity/pocket/handwave drain during Doze
+- **USB & Framework:** Latest LineageOS 24.0 fixes across `frameworks/base`, `Settings`, `LineageParts`, `lineage-sdk`, and `hardware/samsung`
+
+### Bundled Bandido Kernel (#62)
+- Backported `MADV_COLD`, `MADV_PAGEOUT`, and `process_madvise()` syscall for Android 17 memory management
+- Backported `clone3()` syscall and ARM64 `HAVE_COPY_THREAD_TLS`
+- Enabled ARM64 hardware CRC32/CRC32C (`CRYPTO_CRC32_ARM64_CE`)
+- Updated **KernelSU-Next** to latest upstream `v3.4.0-legacy` (33330)
+- Upgraded **SuSFS** to `v2.4.0` (with priority UID filter support)
+- Includes `CAP_CHECKPOINT_RESTORE` fix for Android 17 `zygote_next` (Brave / Play Store stability)
+
+### Installation
+- Existing BandidOS users: update directly via *Settings -> System -> BandidOS updates* (OTA) or dirty flash in TWRP / LineageOS Recovery.
+- First-time install from OneUI or another ROM: flash via TWRP or LineageOS Recovery; the Smart Installer will guide you.
+
+## 20261218
+
+Published 2026-12-18.
+
+### Changelog (20261218)
+- **Bandido Kernel `#58` (`CAP_CHECKPOINT_RESTORE` fix):** Fixed `zygote_next` (`zygote-child`) `SIGABRT` crashes that caused Brave, Play Store, and sandboxed apps to freeze or stop opening on Android 17.
+- **Disabled USAP pool (`dalvik.vm.usap_pool_enabled=false`):** Improved Zygote stability and compatibility with KernelSU / Zygisk modules while saving RAM.
+- **Automatic 240 Hz Touch in Games:** Wired Android's native `GAME` PowerHAL hint (`powerhint.json`) to `/sys/class/sec/tsp/cmd` (`set_game_mode,1/0`) so 240 Hz high touch polling activates automatically only when a game is in the foreground.
+
+### SHA-256
+`fedb73303573de3a1d18717d1a1aaa8ee6d9e856a0fccc60a6266776331ddcb5`
+
+## 20261210
+
+Published 2026-12-10.
+
+BandidOS 24.0 (Android 17 / LineageOS 24.0) for Samsung Galaxy S20 FE (r8q)
+- Built with Clang 23.1.6, Full LTO (--lto-O3), -O3, -mcpu=cortex-a77
+- EROFS on system/system_ext/product/odm/vendor + Bandido Kernel #57 (BPF_ADD | BPF_FETCH)
+- Native Android 17 Desktop Mode enabled by default (external & internal display)
+- Linear OneUI-like brightness slider + comfortable minimum brightness (~6 nits)
+- Universal Smart Installer supporting both TWRP and LineageOS Recovery (silent dirty flash/OTA + bootloop protection)
+- SetupWizard BandidOS logo fixed, Safety & Emergency crash fixed
+- Aggressive debloat + telemetry/tracing disabled
+
+## 20261208
+
+Published 2026-12-08.
+
+BandidOS 24.0 (Android 17 / LineageOS 24.0) for Samsung Galaxy S20 FE (r8q)
+- Built with Clang 23.1.6, Full LTO (--lto-O3), -O3, -mcpu=cortex-a77
+- EROFS on system/system_ext/product/odm/vendor + Bandido Kernel #57 (BPF_ADD | BPF_FETCH)
+- Native Android 17 Desktop Mode enabled by default
+- Aggressive debloat + telemetry/tracing disabled
+- Tested dirty flash from BandidOS 23.2
+
+## 20261205
+
+Published 2026-12-05. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261205)
+
+Initial public release of BandidOS 23.2 (Android 16) for Samsung Galaxy S20 FE 5G (r8q).
+
+- Kernel: bandido-los-sm8250 (#56, Clang Full LTO)
+- Built with Clang 23.1.6 Full LTO + -O3 + cortex-a77
+- EROFS system partitions + F2FS /data
+- Embedded minimal GApps + OTA Updater
+- Custom Synthwave 3D icons & BandidOS branding
