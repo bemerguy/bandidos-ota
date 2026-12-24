@@ -2,6 +2,21 @@
 
 Release notes of every published version, newest first. Only the versions with a download link are still available.
 
+## 20261224-r4
+
+Published 2026-12-24. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261224-r4)
+
+### Fixes
+- **Pairing watches, bands and other devices from their own app.** The system dialog that apps use for this was missing, so an app such as Mi Fitness could find the device and then get stuck. The dialog is back.
+
+Kernel is still #85. If you come from a version older than 20261224-r3, see the entries below for the other changes.
+
+**If your updater shows "The update check failed",** download the zip below and install it from recovery once, over your current BandidOS. Later updates will work from the updater again.
+
+**Tested on device:** update over an existing install with data kept, and the pairing dialog opened by a test app, which listed nearby Bluetooth devices. **Not tested:** Mi Fitness itself, completing a pairing with a real watch or band, and clean install.
+
+Thanks to the user who reported this.
+
 ## 20261224-r3
 
 Published 2026-12-24. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261224-r3)
