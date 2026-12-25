@@ -21,7 +21,7 @@ Thanks to the user who reported this.
 
 ## 20261224-r4
 
-Published 2026-12-24. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261224-r4)
+Published 2026-12-24.
 
 ### Fixes
 - **Pairing watches, bands and other devices from their own app.** The system dialog that apps use for this was missing, so an app such as Mi Fitness could find the device and then get stuck. The dialog is back.
@@ -36,7 +36,7 @@ Thanks to the user who reported this.
 
 ## 20261224-r3
 
-Published 2026-12-24. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261224-r3)
+Published 2026-12-24.
 
 ### Fixes
 - **Proximity sensor during calls.** Near and far were swapped, so the screen could go dark as soon as a call started and turn on at your ear. It now turns off at the ear and back on when you move the phone away.
