@@ -2,6 +2,23 @@
 
 Release notes of every published version, newest first. Only the versions with a download link are still available.
 
+## 20261225-r1
+
+Published 2026-12-25. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261225-r1)
+
+### Fixes
+- **Sound cutting out when switching from speaker to earpiece in VoLTE and Wi-Fi calls.** If the call audio was opened on the speaker, switching to the earpiece could silence the call for good, even after going back to the speaker. The call audio now uses a path that follows the switch.
+
+This may also help with the crackling reported on the speaker, but I could not reproduce that noise, so it is not confirmed as fixed. If you still hear it, please say whether it was a VoLTE, Wi-Fi or 2G/3G call and send a logcat taken right after it happens.
+
+Kernel is still #85. If you come from a version older than 20261224-r3, see the entries below for the other changes.
+
+**If your updater shows "The update check failed",** download the zip below and install it from recovery once, over your current BandidOS. Later updates will work from the updater again.
+
+**Tested on device:** update over an existing install with data kept, and switching between speaker and earpiece with a test program that opens the audio the same way as the call player. **Not tested:** a real call with a SIM card, and clean install.
+
+Thanks to the user who reported this.
+
 ## 20261224-r4
 
 Published 2026-12-24. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261224-r4)
