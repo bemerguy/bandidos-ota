@@ -2,6 +2,22 @@
 
 Release notes of every published version, newest first. Only the versions with a download link are still available.
 
+## 20261226-r1
+
+Published 2026-12-26. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261226-r1)
+
+### Kernel-only update
+This is a small update (about 17 MB) with only the kernel, now #89. It needs BandidOS 24.0 **20261225-r1**: if you are on an older version, install that one first. Your data, apps and root are kept.
+
+### Fixes
+- **Extra dim: one half of the screen darker than the other,** for example when opening the notifications. The two halves of the screen could end up with different dimming levels.
+
+I found this bug by reading the code, but I have not reproduced it on my phone. If you reported it or have seen it, please update and tell me if it is gone. If it still happens, tell me whether the split is left/right or top/bottom.
+
+**Tested on device:** installed from recovery over 20261225-r1 with data and root kept. Extra dim, notifications and color inversion were checked with the same fix in build #87. **Not tested:** installing it through the updater app.
+
+Thanks to the user who reported this.
+
 ## 20261225-r1
 
 Published 2026-12-25. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261225-r1)
