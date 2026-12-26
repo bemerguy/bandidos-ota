@@ -2,6 +2,27 @@
 
 Release notes of every published version, newest first. Only the versions with a download link are still available.
 
+## 20261226-r2
+
+Published 2026-12-26. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261226-r2)
+
+### New
+- **Sharper games.** Games now get a sharpening filter, similar to the ones used on PC with ReShade. It turns on by itself when a game is opened and off when you leave it, so videos and other apps are not changed. Apps that do not declare themselves as games, such as emulators and Winlator, get it too if you add them in Settings > Apps > (app) > Render resolution.
+
+  It is on by default. To turn it off, run `setprop persist.sys.bandidos.sharpen 0` as root. The value is the strength: 200 is the default, and 100 is softer. It applies right away and is kept after a reboot.
+
+### Improvements
+- **Faster downloads from distant servers.** The kernel (now #90) allows receive buffers of up to 64 MB per connection, instead of the 8 MB set by Android on Wi-Fi. This matters on fast connections with a high ping. The memory is only used when a download needs it.
+
+### Fixes
+- Includes the extra dim fix from 20261226-r1 (one half of the screen darker than the other). I still need feedback from users who saw that bug.
+
+This is a full update and replaces 20261226-r1. Your data, apps and root are kept.
+
+**If your updater shows "The update check failed",** download the zip below and install it from recovery once, over your current BandidOS. Later updates will work from the updater again.
+
+**Tested on device:** update from recovery with data and root kept, and the filter turning on and off with one light game (Sky Force, 60 FPS, no missed frames). The filter uses some GPU time: before the final adjustments, GPU use in that game went from 10-13% to 16-23% at 400 MHz. **Not tested:** heavy 3D games, emulators, downloads on mobile data, installing through the updater app, and clean install. If a game gets slower or looks too sharp, please tell me which one.
+
 ## 20261226-r1
 
 Published 2026-12-26. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261226-r1)
