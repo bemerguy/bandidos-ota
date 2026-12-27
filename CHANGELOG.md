@@ -2,6 +2,26 @@
 
 Release notes of every published version, newest first. Only the versions with a download link are still available.
 
+## 20261227-r1
+
+Published 2026-12-27. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261227-r1)
+
+### Fixes
+- **Extra dim and Night Light: one half of some areas without the effect,** mostly in the advanced restart menu and on the navigation bar. This time I reproduced the bug, found the cause in the display driver and measured the result on the phone. The fix in 20261226-r1 and r2 did not solve it, sorry about that. The kernel is now #93.
+- **Fingerprint: long wait after "not recognized".** With the screen off, a failed attempt lit the screen but the touchscreen stayed asleep, so you had to wait for the screen to turn off before trying again. Now you can try again right away.
+
+### Improvements
+- **Extra dim goes much darker.** At the maximum the screen is almost black, for use in complete darkness. Be careful with the maximum in a bright place: you may not be able to see the screen.
+- **Night Light goes up to pure yellow.** At the maximum, blue is completely off. The default color is the same as before. The old maximum is now near the middle of the slider, so drag it to the end again if you want the strongest setting.
+
+This is a full update. Your data, apps and root are kept.
+
+**If your updater shows "The update check failed",** download the zip below and install it from recovery once, over your current BandidOS. Later updates will work from the updater again.
+
+**Tested on device:** update from recovery with data and root kept, both sliders, a second fingerprint attempt right after a failed one, and the colors sent to the screen, which are now the same on both halves. **Not tested:** installing through the updater app, and clean install.
+
+Thanks to the user who reported the extra dim bug and sent the details.
+
 ## 20261226-r2
 
 Published 2026-12-26. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261226-r2)
