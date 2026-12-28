@@ -2,6 +2,34 @@
 
 Release notes of every published version, newest first. Only the versions with a download link are still available.
 
+## 20261228-r6
+
+Published 2026-12-28. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261228-r6)
+
+### New
+- **One UI camera.** The Samsung camera app replaces Aperture and works as the official camera of the ROM: photo, video up to 4K at 60 fps, night, pro modes and portrait. Portrait uses one lens and needs a face in the picture. Modes that do not work yet are hidden, such as portrait video and night hyperlapse.
+- **HDR10+ video** with the rear camera, up to 4K at 60 fps. It is off by default; turn it on in the camera settings. After you stop recording, the phone still needs some time to add the HDR10+ data (about 47 seconds for one minute of 4K60).
+- **"No wallpaper" option:** a plain black background, in the wallpaper picker.
+
+### Improvements
+- **Faster boot:** from 28 to 16 seconds on my phone. The system was waiting 12 seconds for a security chip service that this ROM does not have.
+- **Slightly faster app launches:** the system partitions are now uncompressed EROFS.
+- **Less flicker under artificial light:** the camera uses the mains frequency (50 or 60 Hz) of the country you are in.
+- Four wallpapers were removed: Moonlit ocean, Spheres, Silk and Facets · Ocean.
+
+### Fixes
+- **TWRP was being replaced by the LineageOS recovery.** The "Update recovery" option was on by default and wrote the recovery again at every boot. The ROM no longer includes a recovery and never touches yours. If you lost TWRP, install it again once; it will stay.
+- **HDR videos looked almost white** in gallery thumbnails and still pictures. New recordings also store the correct peak brightness.
+- **Gallery: a video could show a still picture while its sound played in a loop.**
+
+The kernel is still #93. This is a full update. Your data, apps and root are kept.
+
+**If your updater shows "The update check failed",** or closes without installing, download the zip below and install it from TWRP once, over your current BandidOS.
+
+**Tested on device:** update from TWRP with data and root kept, TWRP still there after rebooting, photos and 4K60 HDR10+ recording, HDR pictures in the gallery, and adding and deleting videos. **Not tested:** installing this version through the updater app (it worked with a build from earlier today), clean install, and in the camera: panorama, opening it from the lock screen, use inside WhatsApp, front slow motion and burst. If something in the camera fails, please tell me which mode and which lens.
+
+**Credits:** the One UI camera is based on the [port by juankyman22](https://github.com/juancamilocastaneda85/camara-nativa-aosp-s20fe) for the S20 FE. The camera app and its libraries belong to Samsung.
+
 ## 20261227-r1
 
 Published 2026-12-27. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261227-r1)
