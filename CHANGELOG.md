@@ -2,6 +2,26 @@
 
 Release notes of every published version, newest first. Only the versions with a download link are still available.
 
+## 20261228-r7
+
+Published 2026-12-28. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261228-r7)
+
+### New
+- **Game sharpness slider,** in Settings > Display, below the refresh rate. The sharpening filter for games can now be adjusted from 0 to 300% without root, and it changes right away. **0 turns it off completely.** The default is still 200%: if your games look too sharp, try 100% or less.
+
+### Improvements
+- **Smaller download:** 1.72 GB instead of 2.03 GB, with nothing removed. The zip is now compressed with xz.
+- **The partitions are installed at the same time.** Installing from TWRP took 40 seconds on my phone, against 46 before.
+- **Translations:** the BandidOS options in Settings (refresh rate, render resolution, system font and game sharpness) were only in English and Brazilian Portuguese. They are now also in Spanish, Portuguese (Portugal), Russian, Ukrainian, Turkish, Indonesian, Vietnamese, Arabic, Hindi, German, French, Italian and Polish. If something sounds wrong in your language, please tell me.
+
+If you come from 20261227-r1 or older, see also the notes of 20261228-r6 in the [changelog](https://github.com/bemerguy/bandidos-ota/blob/main/CHANGELOG.md): it brought the One UI camera, a faster boot and the fix for TWRP being replaced.
+
+The kernel is still #93. This is a full update. Your data, apps and root are kept.
+
+**If your updater shows "The update check failed",** or closes without installing, download the zip below and install it from TWRP once, over your current BandidOS.
+
+**Tested on device:** update from TWRP and from the LineageOS recovery (adb sideload) with data and root kept, every partition compared with the original after installing, and the slider with a game open. **Not tested:** installing this version through the updater app, and clean install.
+
 ## 20261228-r6
 
 Published 2026-12-28. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261228-r6)

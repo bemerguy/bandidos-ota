@@ -1,16 +1,16 @@
 [
   {
-    "datetime": 1798491486,
+    "datetime": 1798499488,
     "type": "UNOFFICIAL",
     "version": "24.0",
     "files": [
       {
-        "filename": "BandidOS-24.0-20261228-r6-r8q.zip",
+        "filename": "BandidOS-24.0-20261228-r7-r8q.zip",
         "os_patch_level": "2026-12-01",
         "os_sdk_level": 37,
-        "sha256": "1308532c7f9dd5566a803deaa4063e080ef4034f9b848e38855b9c5ca14603e6",
-        "size": 2033140405,
-        "url": "https://github.com/bemerguy/bandidos-ota/releases/download/20261228-r6/BandidOS-24.0-20261228-r6-r8q.zip"
+        "sha256": "e38baa6bb15d36eeaceb61980ce3c3eed5ec5bea309408737456e06cbd0ebaf0",
+        "size": 1717880926,
+        "url": "https://github.com/bemerguy/bandidos-ota/releases/download/20261228-r7/BandidOS-24.0-20261228-r7-r8q.zip"
       }
     ]
   }
