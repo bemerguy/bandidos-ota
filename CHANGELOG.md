@@ -2,6 +2,41 @@
 
 Release notes of every published version, newest first. Only the versions with a download link are still available.
 
+## 20261229-r2
+
+Published 2026-12-29. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261229-r2)
+
+This version makes the installation safer and improves **desktop mode**, when the phone is connected to an external monitor.
+
+### Installer
+- **Fixed phones that stopped in Download Mode after the installation.** It happened when the stock Samsung `vbmeta` was still active, or was active again: the bootloader did not accept our `dtbo` partition. The installer now writes what the bootloader expects, and also repairs the other partitions it checks when another kernel, ROM or recovery left them incomplete.
+- **If there is something that it cannot repair safely, it stops before changing anything** and tells you what to do.
+- `vbmeta_disabled.tar` should no longer be required, but it is still recommended, because your recovery may need it. The bootloader must be unlocked, as always.
+
+### Desktop mode
+- **The monitor no longer turns off with the phone.** The power button and the screen timeout only turn off the screen of the phone. If you unplug the monitor while the phone screen is off, the phone locks.
+- **The monitor has its own wallpaper.** Long press or right click an empty area of the desktop to choose it. There are 6 new 4K landscape wallpapers, or you can use your own landscape image and choose how it fits: whole image, fill or stretch. Your image is not recompressed.
+- **You can organize the desktop.** Add apps to it from the menu of the taskbar icons, drag them to change the order, and remove them. The order is saved.
+- **YouTube restarts when it moves to the monitor,** so that it uses the size of the monitor instead of keeping the one of the phone. A video that is playing will stop.
+- **The fullscreen button of YouTube now fills the monitor.** Before, the video only filled its window.
+- **Better colors on the monitor.** The extra saturation of the Vice City profile and extra dim were also applied to it, although they are made for the screen of the phone. Night Light still works on both.
+- **Game sharpness is halved on the monitor,** because its pixels are much larger.
+- **The performance overlay goes to the monitor** when you use an app there, and shows the FPS and refresh rate of that screen.
+- **Fixed the missing taskbar** when the monitor was already connected while the system started.
+
+### Camera
+- **Fixed Night mode with the ultra wide lens (0.5x),** which failed in the One UI camera.
+
+If you come from 20261227-r1 or older, see also the notes of 20261228-r6 in the [changelog](https://github.com/bemerguy/bandidos-ota/blob/main/CHANGELOG.md): it brought the One UI camera, a faster boot and the fix for TWRP being replaced.
+
+The kernel is still #93. If you installed a newer Bandido kernel, this update replaces it, so install that kernel again afterwards. This is a full update. Your data, apps and root are kept.
+
+**If your updater shows "The update check failed",** or closes without installing, download the zip below and install it from TWRP once, over your current BandidOS.
+
+**Tested on device:** update from TWRP with data kept, and Night mode at 0.5x. The desktop mode changes, including YouTube, were tested only on a **simulated** monitor, because I do not have an HDMI/DisplayPort adapter. The Download Mode fix was tested with a simulator of the bootloader check, using the real partitions of my phone and the stock `vbmeta`.
+
+**Not tested:** a real monitor (please tell me how it works on yours), a phone with the stock `vbmeta` really active, recoveries other than TWRP, installing this version through the updater app, and clean install.
+
 ## 20261229-r1
 
 Published 2026-12-29. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261229-r1)
