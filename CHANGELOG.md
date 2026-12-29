@@ -2,6 +2,29 @@
 
 Release notes of every published version, newest first. Only the versions with a download link are still available.
 
+## 20261229-r1
+
+Published 2026-12-29. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261229-r1)
+
+### Improvements
+- **Night Light now overrides every other color option.** While it is on, the Colors profiles (Dynamic, Vice City, Adaptive, Reading) and the color calibration are ignored, because they changed its tint. Your choice comes back when you turn it off.
+- **Night Light at the maximum really removes blue.** The panel calibration was adding a little blue back. Green is also lower at the maximum, so the screen looks warmer and less greenish. The default intensity has the same tint curve as before.
+
+### Fixes
+- **HDR videos changed the colors and brightness of the whole screen** when extra dim or Night Light was on. It was easy to see in Instagram Reels: with extra dim the screen got almost black, and with Night Light the tint changed from one video to the next.
+- **Extra dim with automatic brightness:** the backlight went up to compensate for it, which canceled part of the effect. Now extra dim always makes the screen darker.
+
+### Removed
+- **"Scenario" in Advanced Display.** The ROM already chooses it for each app and overwrote your choice, and some of its options did nothing on this panel.
+
+If you come from 20261227-r1 or older, see also the notes of 20261228-r6 in the [changelog](https://github.com/bemerguy/bandidos-ota/blob/main/CHANGELOG.md): it brought the One UI camera, a faster boot and the fix for TWRP being replaced.
+
+The kernel is still #93. This is a full update. Your data, apps and root are kept.
+
+**If your updater shows "The update check failed",** or closes without installing, download the zip below and install it from TWRP once, over your current BandidOS.
+
+**Tested on device:** update from TWRP with data kept, and the color values sent to the panel with normal and HDR videos (including Instagram Reels), with Night Light and extra dim on and off. **Not tested:** automatic brightness with extra dim in a bright place, installing this version through the updater app, and clean install.
+
 ## 20261228-r7
 
 Published 2026-12-28. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261228-r7)
