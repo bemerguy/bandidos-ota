@@ -2,6 +2,36 @@
 
 Release notes of every published version, newest first. Only the versions with a download link are still available.
 
+## 20261230-r1
+
+Published 2026-12-30. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261230-r1)
+
+This version makes the apps of the system open faster, brings back the camera icon and adds an option to hide the bar below the keyboard.
+
+### Speed
+- **The apps of the system open faster, mostly right after an update.** Opening 8 of them one after the other went from 2.18 s to 1.50 s right after the installation. Before, they only got faster after some days of use, when Android compiled them. Compared with a phone that already did that, the difference is about 6%.
+- **The camera is the biggest change:** it opens in 0.2 s instead of 0.7 s right after an update.
+- **The system uses a little less memory,** and the download is 90 MB smaller.
+
+### New
+- **You can hide the bar below the keyboard.** With gesture navigation, Android draws a bar with an arrow and a globe there. The new option is in the gesture navigation settings, **Hide keyboard bar**, and is off by default. It gives half of that space back to the app, and the other half stays for the home gesture. Swipe back to close the keyboard.
+
+### Fixes
+- **The camera icon is back on the home screen.** It disappeared when the One UI camera replaced the old one. It only comes back by itself if its place, at the bottom right, is still empty. You can remove it later.
+- **Some information on the screen could stop updating** after the phone was on for a long time, until a restart. It was rare.
+- **The camera no longer asks for the Nearby devices permission.** Without it, the camera closed itself. If you already denied it, allow it in Settings > Apps > Camera > Permissions.
+
+### Under the hood
+Newer compilers for almost all the code: R8 9.6.3, Kotlin 2.5.0 and Rust 1.101. The services of the system, Wi-Fi, network and Bluetooth are now optimized too, not only made smaller.
+
+The kernel is still #93. If you installed a newer Bandido kernel, this update replaces it, so install that kernel again afterwards. This is a full update. Your data, apps and root are kept.
+
+**If your updater shows "The update check failed",** or closes without installing, download the zip below and install it from TWRP once, over your current BandidOS.
+
+**Tested on device:** update from TWRP with data kept, Wi-Fi, turning Bluetooth off and on, opening the screens of the system apps, and the new keyboard option with the keyboard of the ROM.
+
+**Not tested:** days of continuous use, because this version is only a few hours old; calls, Bluetooth audio, games, other keyboards such as Gboard with the new option, installing through the updater app, and clean install. Please tell me if something stops working.
+
 ## 20261229-r2
 
 Published 2026-12-29. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261229-r2)
