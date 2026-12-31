@@ -2,6 +2,27 @@
 
 Release notes of every published version, newest first. Only the versions with a download link are still available.
 
+## 20261230-r2
+
+Published 2026-12-30. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261230-r2)
+
+**If you installed 20261230-r1, please update.** In that version the system interface (status bar, volume panel, notifications) crashed and restarted every time you pressed a volume key. Sorry about that: my tests did not press the volume keys. Now they do, before every release.
+
+### Fixes
+- **The volume keys no longer crash the system interface.** The optimizer of the build merged three small pieces of code that must stay separate. That kind of merge is now off for the whole system, and every build is checked for it.
+- **Three Settings screens no longer crash when another app opens them:** "Turn screen on" for one app, notifications on the lock screen, and languages. A fourth one, for a feature that this ROM does not have, no longer pretends to exist.
+
+### Under the hood
+The Java code is now built with JDK 25 instead of 21, and Dagger is updated to 2.61. You should not notice any difference. App launch speed is the same.
+
+The kernel is still #93. If you installed a newer Bandido kernel, this update replaces it, so install that kernel again afterwards. This is a full update. Your data, apps and root are kept.
+
+**If your updater shows "The update check failed",** or closes without installing, download the zip below and install it from TWRP once, over your current BandidOS.
+
+**Tested on device:** update from TWRP with data kept, volume keys (also with the screen off, on the lock screen and in landscape), power menu, notifications, quick settings, recent apps, screenshot, dark theme, rotation, battery saver, airplane mode, and the Settings screens above.
+
+**Not tested:** days of continuous use, calls, Bluetooth audio, games, installing through the updater app, and clean install. Please tell me if something stops working.
+
 ## 20261230-r1
 
 Published 2026-12-30. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261230-r1)
