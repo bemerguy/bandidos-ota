@@ -2,6 +2,29 @@
 
 Release notes of every published version, newest first. Only the versions with a download link are still available.
 
+## 20261231-r6
+
+Published 2026-12-31. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261231-r6)
+
+### Kernel-only update: 500 MB more RAM
+This is a small update (about 17 MB) with only the kernel, now #104. It needs BandidOS 24.0 **20261231-r5**: if you are on an older version, install that one first. Your data, apps and root are kept.
+
+If you already installed the #104 kernel zip by yourself, you do not need this update.
+
+### Improvements
+- **500 MB more RAM for your apps.** The kernel was reserving 500 MB for the camera at boot, but the camera takes its memory from the normal system memory, so nothing used that region. Total memory seen by Android: 5.27 GB before, 5.78 GB now.
+- **Removed RBIN,** the Samsung feature behind that reservation. In my tests, app launches and switching between apps are the same with and without it. With RBIN the camera opened about 30 ms faster when memory was almost full, which is not worth 500 MB.
+
+### Fixes since #93, the kernel of 20261231-r5
+- **Fingerprint:** the sensor area gets its full brightness even when the screen is already at the highest brightness levels.
+- **USB keyboards, mice and controllers:** an empty packet from a faulty or malicious device could make the kernel read memory it should not.
+- **USB hubs:** fixed a problem with pending work when a hub is suspended.
+- **GPU, Wi-Fi and DisplayPort drivers:** small memory safety fixes.
+
+**Tested on device:** clean install of 20261231-r5 followed by this update, both from TWRP: boot, amount of RAM, taking photos, volume and power keys, notifications, quick settings, recent apps, rotation, battery saver and airplane mode. A Full HD video and KernelSU were tested with the same kernel, installed from its own zip.
+
+**Not tested:** installing through the updater app, USB accessories, DisplayPort output, and days of continuous use.
+
 ## 20261231-r5
 
 Published 2026-12-31. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261231-r5)

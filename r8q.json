@@ -13,5 +13,20 @@
         "url": "https://github.com/bemerguy/bandidos-ota/releases/download/20261231-r5/BandidOS-24.0-20261231-r5-r8q.zip"
       }
     ]
+  },
+  {
+    "datetime": 1798747687,
+    "type": "UNOFFICIAL",
+    "version": "24.0",
+    "files": [
+      {
+        "filename": "BandidOS-24.0-kernel-202612311708-r8q.zip",
+        "os_patch_level": "2026-12-01",
+        "os_sdk_level": 37,
+        "sha256": "bf4bd512146a2eb35bbec5be9470e858bc8cd218b216a24e90f3eff5ec9fc14a",
+        "size": 17442846,
+        "url": "https://github.com/bemerguy/bandidos-ota/releases/download/20261231-r6/BandidOS-24.0-kernel-202612311708-r8q.zip"
+      }
+    ]
   }
 ]
