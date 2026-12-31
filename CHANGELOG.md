@@ -2,6 +2,38 @@
 
 Release notes of every published version, newest first. Only the versions with a download link are still available.
 
+## 20261231-r5
+
+Published 2026-12-31. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261231-r5)
+
+This version adds an FPS limit for games, removes the 60 FPS limit that Android puts on them, and updates many of the libraries of the system.
+
+### New
+- **FPS limit for games,** in Settings > Display. Choose any value from 15 to 132, for example to save battery or to keep a heavy game stable. It changes right away, is kept after a reboot, and is off by default: games can go up to the refresh rate of the screen.
+  - Movement is smoothest when the refresh rate is a multiple of the limit, such as 30, 40, 48, 60 or 120. The other values work too, but the time between frames varies a little.
+  - For 132 FPS, set the refresh rate to 132 Hz. Automatic goes up to 120.
+
+### Improvements
+- **Games are no longer limited to 60 FPS by Android.** The switch for this was in the developer options and was lost at every reboot. It is gone, because it is not needed anymore. A game can still have its own limit, in its settings or when battery saver is on.
+- **Faster web pages inside apps.** The WebView now runs in 64 bits: my JavaScript and layout tests went from 1.87 s to 1.33 s, and it uses less memory.
+- **Less CPU when scrolling:** apps now draw with Vulkan instead of OpenGL, which used about 10% less CPU in my test.
+
+### Fixes
+- **Settings: the page that chooses the apps of a Mode** (such as Do Not Disturb) had an error in 20261230-r2 that could close Settings.
+
+### Under the hood
+- **18 libraries updated to their newest stable versions:** SQLite 3.55.0, FreeType 2.15.0, HarfBuzz 15.2.0, libjpeg-turbo 3.2.2, libpng 1.6.59, dav1d 1.6.0, Brotli 1.2.1, Zstandard 1.6.0, LZ4 1.12.0, Expat 2.11.0, fmt 12.2.1, Arm Optimized Routines 26.07, Guava 33.8.0, Gson 2.15.0, Okio 3.19.0, Lottie 6.7.1, kotlinx.serialization 1.13.0 and atomicfu 0.33.0.
+- **More security checks removed from the native code** (CFI, UBSan and shadow call stack), to save CPU. As in the rest of this ROM, speed was chosen over protection against exploits.
+- App launch speed is the same as before.
+
+The kernel is still #93. If you installed a newer Bandido kernel, this update replaces it, so install that kernel again afterwards. This is a full update. Your data, apps and root are kept.
+
+**If your updater shows "The update check failed",** or closes without installing, download the zip below and install it from TWRP once, over your current BandidOS.
+
+**Tested on device:** update from TWRP with data kept, the FPS limit with a small test app at many values between 15 and 132, volume and power keys, notifications, quick settings, recent apps, rotation, battery saver, airplane mode, taking photos and videos, and the gallery.
+
+**Not tested:** the FPS limit with real games (please tell me how it works in yours), days of continuous use, calls, Bluetooth audio, installing through the updater app, and clean install.
+
 ## 20261230-r2
 
 Published 2026-12-30. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261230-r2)
