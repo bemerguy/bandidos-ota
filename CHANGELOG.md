@@ -2,6 +2,51 @@
 
 Release notes of every published version, newest first. Only the versions with a download link are still available.
 
+## 20270101-r1
+
+Published 2027-01-01. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20270101-r1)
+
+This version adds **Expert RAW** to the camera, which is now called **BandiCAM**, and one more volume step for the speaker. It also brings a faster kernel.
+
+### New
+- **Expert RAW,** Samsung's app for RAW photos, is now a mode of the camera: open BandiCAM > MORE > EXPERT RAW. Each photo combines several RAW frames and saves a JPEG and a DNG that you can edit in apps such as Lightroom.
+  - It works with all four cameras: main, ultra wide, telephoto and front.
+  - A photo is ready in about 8 seconds.
+  - The JPEG is tuned for natural skin and colors, and its middle tones are darker than in the normal photo mode.
+- **The camera is now called BandiCAM.** It is the same One UI camera as before, in the same place on the home screen.
+- **One more volume step for the speaker.** When the media volume is at the maximum, press volume up once more, or drag the slider to the end. Quiet videos get about 9 dB louder. Music that is already loud does not get louder. It works only with the phone's speaker, and turns off when you connect headphones or Bluetooth.
+
+### Improvements
+- **Kernel #108:** faster memory access, better use of the eight cores under heavy load, and a faster boot. In my tests against LineageOS 24 with its own kernel, on the same phone:
+
+| | BandidOS | LineageOS 24 |
+|---|---|---|
+| Switching between apps | 430 ms | 535 ms |
+| First launch of apps | 1864 ms | 2088 ms |
+| Boot | 27.8 s | 28.9 s |
+| 7-Zip, 8 cores (higher is better) | 25950 | 25470 |
+
+- **500 MB more RAM,** for those who did not install the kernel update 20261231-r6.
+
+### Fixes
+- **SystemUI** could crash while showing the charging animation.
+- **Updater:** it now also offers full versions to those who installed a kernel-only update.
+
+### Good to know
+- Expert RAW has no AI noise reduction, because it needs libraries that this ROM does not have.
+- Searching for "camera" in the app drawer may not find the camera anymore: search for "BandiCAM".
+- The download is about 110 MB larger, because of Expert RAW.
+
+This is a full update. Your data, apps and root are kept.
+
+**If your updater shows "The update check failed",** or closes without installing, download the zip below and install it from TWRP once, over your current BandidOS.
+
+**Tested on device:** update from TWRP with data kept, Expert RAW photos with the four cameras, photos and a video in BandiCAM, the extra volume step, the default home screen, volume and power keys, notifications, quick settings, recent apps, rotation, battery saver and airplane mode.
+
+**Not tested:** the special modes of Expert RAW (astrophotography, ND filter, multiple exposure and virtual aperture), Expert RAW at night, the extra volume step while connecting real headphones or Bluetooth, installing through the updater app, clean install, calls, and days of continuous use.
+
+**Credits:** the Expert RAW port is based on the work of [gagzr](https://github.com/gagzr/ExpertRAW_r8q) and rsta. Thank you!
+
 ## 20261231-r6
 
 Published 2026-12-31. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20261231-r6)
