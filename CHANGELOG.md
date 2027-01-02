@@ -2,6 +2,27 @@
 
 Release notes of every published version, newest first. Only the versions with a download link are still available.
 
+## 20270102-r1
+
+Published 2027-01-02. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20270102-r1)
+
+This version fixes a restart loop with wireless display and Cast. There are no other changes since 20270101-r1.
+
+### Fixes
+- **The phone restarted when using wireless display.** Turning on "Enable wireless display" in the Cast settings restarted Android. After that, it restarted again every time you opened the Cast settings or the Cast tile in Quick Settings. Thanks to those who reported it!
+
+### Good to know
+- If your phone is restarting because of this, just install this update. Your settings do not need to be changed.
+- To stop the restarts before updating, turn Wi-Fi off, open the Cast settings, tap the three-dot menu and uncheck "Enable wireless display".
+
+The kernel is still #108. This is a full update. Your data, apps and root are kept.
+
+**If your updater shows "The update check failed",** or closes without installing, download the zip below and install it from TWRP once, over your current BandidOS.
+
+**Tested on device:** update from TWRP with data kept, searching for devices from the Cast settings and from the Cast tile with wireless display on, volume and power keys, notifications, quick settings, recent apps, rotation, battery saver and airplane mode.
+
+**Not tested:** casting to a real TV or monitor (I don't have one that supports it nearby, so please tell me how it works on yours), installing through the updater app, clean install, calls, and days of continuous use.
+
 ## 20270101-r1
 
 Published 2027-01-01. [Download](https://github.com/bemerguy/bandidos-ota/releases/tag/20270101-r1)
