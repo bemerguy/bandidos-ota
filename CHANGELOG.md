@@ -33,8 +33,6 @@ This version adds **Expert RAW** to the camera, which is now called **BandiCAM**
 
   \* Median of 10 rounds. In a shorter test, with one round after each boot, LineageOS was faster: 480 ms against 528 ms. CPU and RAM speed were about the same on both. The GPU and storage tests are our own, so compare these numbers only with each other.
 
-  The first version of these notes had a table of the two kernels running on LineageOS, labeled as BandidOS by mistake.
-
 - **500 MB more RAM,** for those who did not install the kernel update 20261231-r6.
 
 ### Fixes
