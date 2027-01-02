@@ -17,14 +17,23 @@ This version adds **Expert RAW** to the camera, which is now called **BandiCAM**
 - **One more volume step for the speaker.** When the media volume is at the maximum, press volume up once more, or drag the slider to the end. Quiet videos get about 9 dB louder. Music that is already loud does not get louder. It works only with the phone's speaker, and turns off when you connect headphones or Bluetooth.
 
 ### Improvements
-- **Kernel #108:** faster memory access, better use of the eight cores under heavy load, and a faster boot. In my tests against LineageOS 24 with its own kernel, on the same phone:
+- **Kernel #108:** faster memory access, better use of the eight cores under heavy load, and a faster boot. BandidOS with this kernel against LineageOS 24 with its own kernel, on the same phone, best of 3 runs:
 
-| | BandidOS | LineageOS 24 |
-|---|---|---|
-| Switching between apps | 430 ms | 535 ms |
-| First launch of apps | 1864 ms | 2088 ms |
-| Boot | 27.8 s | 28.9 s |
-| 7-Zip, 8 cores (higher is better) | 25950 | 25470 |
+| | LineageOS 24 | BandidOS | Difference |
+|---|---|---|---|
+| Boot time | 23.6 s | **10.8 s** | 54% less |
+| First launch of 8 apps after boot | 1838 ms | **1644 ms** | 11% less |
+| Cold launch of 8 apps | 1549 ms | **1422 ms** | 8% less |
+| Switching between 9 apps * | 535 ms | **384 ms** | 28% less |
+| GPU, fill test | 80 fps | **91 fps** | 14% more |
+| GPU, shader test | 66 fps | **97 fps** | 45% more |
+| GPU, geometry test | 107 fps | **163 fps** | 53% more |
+| Storage, random read | 37,782 IOPS | **45,193 IOPS** | 20% more |
+| Storage, random write | 6,419 IOPS | **9,705 IOPS** | 51% more |
+
+  \* Median of 10 rounds. In a shorter test, with one round after each boot, LineageOS was faster: 480 ms against 528 ms. CPU and RAM speed were about the same on both. The GPU and storage tests are our own, so compare these numbers only with each other.
+
+  The first version of these notes had a table of the two kernels running on LineageOS, labeled as BandidOS by mistake.
 
 - **500 MB more RAM,** for those who did not install the kernel update 20261231-r6.
 
